@@ -1,6 +1,6 @@
 @SuppressWarnings('PMD.ApexDoc,PMD.AvoidDebugStatements,PMD.DebugsShouldUseLoggingLevel,PMD.CyclomaticComplexity,PMD.CognitiveComplexity,PMD.NcssCount,PMD.NcssTypeCount')
 public with sharing class Queue_Sch_QueryHelper {
-    @AuraEnabled
+    @AuraEnabled(cacheable=false)
     public static List<Registration_SCH__c> getBookedRegsList(Queue_Sch_GetBookedRegsListRequest request) {
         try {
             GetBookedRegsListContext context = buildBookedRegsListContext(request);
@@ -12,7 +12,7 @@ public with sharing class Queue_Sch_QueryHelper {
         }
     }
 
-    @AuraEnabled
+    @AuraEnabled(cacheable=false)
     public static Queue_Sch_Wrapper getRegLocationqueueRecords(String location, String service, String eventid) {
         Queue_Sch_Wrapper wrapper = new Queue_Sch_Wrapper();
         try {
